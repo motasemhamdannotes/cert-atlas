@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import domain_badge, level_badge, notes_cell, chip, dest_card %}
+{% block title %}{{ cert.name }} Certification: Job Role, Level &amp; Prerequisites | {{ S.site_name }}{% endblock %}
+{% block description %}{{ cert.full_name }} ({{ cert.provider }}): targets {{ cert.job_title }}, {{ cert.level|lower }} level. Prerequisites, recent exam changes and study notes.{% endblock %}
+{% block jsonld %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"EducationalOccupationalCredential",
+ "name":{{ cert.full_name|tojson }},"alternateName":{{ cert.name|tojson }},
+ "credentialCategory":"certification","educationalLevel":{{ cert.level|tojson }},
+ "competencyRequired":{{ cert.prerequisites|tojson }},
+ "recognizedBy":{"@type":"Organization","name":{{ cert.provider|tojson }},"url":{{ cert.official_url|tojson }}},
+ "url":{{ (S.site_url ~ '/certifications/' ~ cert.slug)|tojson }}}
+</script>
+{% endblock %}
+{% block content %}
+<section class="wrap detail-head d-{{ cert.domain }}">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/certifications">Catalog</a> <span aria-hidden="true">/</span> <a href="/certifications?domain={{ cert.domain }}">{{ cert.domain_label }}</a></nav>
+  <div class="detail-title">
+    <h1>{{ cert.name }}</h1>
+    <p class="detail-full">{{ cert.full_name }}</p>
+  </div>
+  <div class="detail-tags">{{ domain_badge(cert.domain) }} {{ level_badge(cert.level) }} <span class="provider-tag">{{ cert.provider }}</span></div>
+</section>
+
+<section class="wrap detail-grid">
+  <div class="panel facts">
+    <dl>
+      <div><dt>Target job title</dt><dd>{{ cert.job_title }}</dd></div>
+      <div><dt>Level</dt><dd>{{ cert.level }}. {{ LEVEL_META[cert.level] }}</dd></div>
+      <div><dt>Prerequisites</dt><dd>{{ cert.prerequisites }}</dd></div>
+      <div><dt>Official page</dt><dd><a href="{{ cert.official_url }}" rel="noopener" target="_blank">{{ cert.provider }}</a></dd></div>
+    </dl>
+  </div>
+
+  <aside class="panel notes-panel {{ 'is-on' if cert.has_notes else 'is-soon' }}" aria-labelledby="notes-h">
+    <h2 id="notes-h">Study notes</h2>
+    {% if cert.has_notes %}
+      <p>Full-depth notes for {{ cert.name }}, structured around the exam objectives and the techniques that actually show up.</p>
+      <a class="btn btn-solid" href="{{ cert.notes_url }}" rel="noopener" target="_blank">Get the {{ cert.name }} notes</a>
+      <p class="small dim">Want the cheat-sheet version too? <a href="{{ DEST.resources.url }}" rel="noopener" target="_blank">Prep resources</a>.</p>
+    {% else %}
+      <p><strong>Coming soon.</strong> Notes for {{ cert.name }} aren't published yet. Until then, the learning tracks cover the same ground in a sequenced plan.</p>
+      <a class="btn" href="{{ DEST.membership.url }}" rel="noopener" target="_blank">See the learning tracks</a>
+    {% endif %}
+  </aside>
+
+  <div class="panel update">
+    <h2>Recent updates</h2>
+    <p>{{ cert.recent_update }}</p>
+    <p class="small dim">Reviewed {{ REVIEWED }}.{% if cert.update_source %} <a href="{{ cert.update_source }}" rel="noopener nofollow" target="_blank">Source</a>.{% endif %} Confirm exam details on the official page before booking.</p>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="ladder-h">
+  <h2 id="ladder-h" class="section-title-sm">Where it sits in {{ cert.domain_label }}</h2>
+  <ol class="mini-ladder">
+    {% for lvl, certs in ladder %}
+    <li class="{{ 'is-here' if lvl == cert.level else '' }}">
+      <span class="mini-level">{{ lvl }}</span>
+      <span class="mini-chips">{% for c in certs %}{{ chip(c, current=(c.slug == cert.slug)) }}{% endfor %}</span>
+    </li>
+    {% endfor %}
+  </ol>
+  {% if next_steps %}
+  <p class="next-line">Natural next steps: {% for c in next_steps %}<a href="/certifications/{{ c.slug }}">{{ c.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+  {% endif %}
+</section>
+
+<section class="wrap" aria-labelledby="help-h">
+  <h2 id="help-h" class="section-title-sm">Preparing for {{ cert.name }}?</h2>
+  <div class="dest-grid">
+    {{ dest_card('membership', compact=true) }}
+    {{ dest_card('coaching', compact=true) }}
+    {{ dest_card('resources', compact=true) }}
+  </div>
+</section>
+{% endblock %}

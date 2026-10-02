@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import chip, dest_card %}
+{% block title %}Cybersecurity Career Paths: Cert Ladders for Red Team, Blue Team, GRC &amp; Leadership | {{ S.site_name }}{% endblock %}
+{% block description %}Certification ladders from entry to expert for offensive security, defensive security, GRC and security leadership, with the job titles each rung targets.{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h1>Career paths</h1>
+  <p class="lede">Each track below runs from entry to expert. You don't need every rung: one cert per level, matched to the job you want next, beats a stack of overlapping badges.</p>
+</section>
+
+<section class="wrap paths">
+  {% for d in DOMAINS %}
+  <article class="path d-{{ d }}" aria-labelledby="p-{{ d }}">
+    <header class="path-head">
+      <h2 id="p-{{ d }}">{{ DOMAIN_META[d].label }}</h2>
+      <p>{{ DOMAIN_META[d].blurb }}</p>
+    </header>
+    <ol class="path-steps">
+      {% for lvl, certs in ladders[d] %}
+      <li class="path-step">
+        <div class="path-level">{{ lvl }}</div>
+        <div class="path-body">
+          <p class="path-roles">{% set roles = certs|map(attribute='job_title')|unique|list %}Typical roles: {{ roles[:4]|join('; ') }}{% if roles|length > 4 %}, and more{% endif %}</p>
+          <div class="path-chips">{% for c in certs %}{{ chip(c) }}{% endfor %}</div>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    <a class="text-link" href="/certifications?domain={{ d }}">Compare all {{ DOMAIN_META[d].short|lower }} certs side by side</a>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="wrap" aria-labelledby="custom-h">
+  <h2 id="custom-h">Want the path drawn for you?</h2>
+  <div class="dest-grid dest-grid-2">
+    {{ dest_card('coaching') }}
+    {{ dest_card('membership') }}
+  </div>
+</section>
+{% endblock %}

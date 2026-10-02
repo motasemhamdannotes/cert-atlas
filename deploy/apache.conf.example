@@ -1,0 +1,13 @@
+# /etc/apache2/sites-available/certs.motasem-notes.net.conf
+# Enable: a2enmod proxy proxy_http headers && a2ensite certs.motasem-notes.net && systemctl reload apache2
+# TLS:    certbot --apache -d certs.motasem-notes.net   (adds the :443 vhost for you)
+# Note: a reverse-proxy vhost has NO DocumentRoot/<Directory> block, and listens on *:80, not on the app port.
+<VirtualHost *:80>
+    ServerName certs.motasem-notes.net
+    ProxyPreserveHost On
+    ProxyPass        / http://127.0.0.1:8020/
+    ProxyPassReverse / http://127.0.0.1:8020/
+    RequestHeader set X-Forwarded-Proto "http"
+    ErrorLog  ${APACHE_LOG_DIR}/cert-atlas.error.log
+    CustomLog ${APACHE_LOG_DIR}/cert-atlas.access.log combined
+</VirtualHost>

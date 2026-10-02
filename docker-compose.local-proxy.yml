@@ -1,0 +1,6 @@
+# Publishes the app on loopback only; your existing Apache/nginx reverse-proxies to it.
+# Default 8020 so it doesn't collide with Sigma Watch on 8010.
+services:
+  web:
+    ports:
+      - "127.0.0.1:${WEB_HOST_PORT:-8020}:8000"

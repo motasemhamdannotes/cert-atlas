@@ -1,0 +1,36 @@
+{% from "partials/macros.html" import level_badge, notes_cell %}
+{# A macro with an explicit argument, not an {% include %} reading an implicit
+   variable: Sigma Watch once shipped an empty table with HTTP 200 because the
+   include iterated `rules` while the route passed `recent_rules`. #}
+{% macro cert_table(certs, caption) -%}
+<div class="table-wrap">
+  <table class="cert-table">
+    <caption class="sr-only">{{ caption }}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Cert name</th>
+        <th scope="col">Target job title</th>
+        <th scope="col">Level</th>
+        <th scope="col">Prerequisites</th>
+        <th scope="col">Study notes</th>
+        <th scope="col">Recent updates</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in certs %}
+      <tr class="cert-row d-{{ c.domain }}">
+        <th scope="row" data-label="Cert">
+          <a class="cert-link" href="/certifications/{{ c.slug }}">{{ c.name }}</a>
+          <span class="provider">{{ c.provider }}</span>
+        </th>
+        <td data-label="Job title">{{ c.job_title }}</td>
+        <td data-label="Level">{{ level_badge(c.level) }}</td>
+        <td data-label="Prerequisites" class="prose-cell">{{ c.prerequisites }}</td>
+        <td data-label="Study notes">{{ notes_cell(c) }}</td>
+        <td data-label="Recent updates" class="prose-cell">{{ c.recent_update }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{%- endmacro %}

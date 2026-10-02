@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import dest_card %}
+{% block title %}Cert Prep Resources, Coaching &amp; Learning Tracks | {{ S.site_name }}{% endblock %}
+{% block description %}Cheat sheets and prep resources, one-to-one coaching with personal cert roadmaps, and structured cybersecurity learning tracks.{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h1>Resources</h1>
+  <p class="lede">The catalog tells you what each cert is. These three help you actually pass one. Pick by the problem you have right now, not by price.</p>
+</section>
+
+<section class="wrap">
+  <div class="choose">
+    <div class="choose-row">
+      <p class="choose-q">"I don't know which cert to take, or in what order."</p>
+      <p class="choose-a">Coaching. A roadmap built around your background beats any generic list, including this one.</p>
+    </div>
+    <div class="choose-row">
+      <p class="choose-q">"I know my target, I need a plan and steady progress."</p>
+      <p class="choose-a">Learning tracks. Sequenced by role or cert, with assessments so you know when you're ready.</p>
+    </div>
+    <div class="choose-row">
+      <p class="choose-q">"I've studied. I need everything condensed for exam week."</p>
+      <p class="choose-a">Prep resources and cheat sheets.</p>
+    </div>
+  </div>
+  <div class="dest-grid">
+    {{ dest_card('coaching') }}
+    {{ dest_card('membership') }}
+    {{ dest_card('resources') }}
+  </div>
+</section>
+
+<section class="wrap seo-prose">
+  <h2>Study notes, per certification</h2>
+  <p>Full-depth study notes are linked directly from each certification's page and from the <a href="/certifications?notes=available">catalog filter for available notes</a>. Certs marked "Coming Soon" don't have notes yet; the learning tracks are the best stand-in until they do.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Page not found | {{ S.site_name }}{% endblock %}
+{% block robots %}noindex, follow{% endblock %}
+{% block content %}
+<section class="wrap page-head empty-state">
+  <h1>That page isn't on the map.</h1>
+  <p class="lede">The link may be outdated, or the certification may have been renamed (HTB's CBBH is now CWES, CyberDefenders' CCD is now CCDL2). Search the catalog instead.</p>
+  <form class="hero-search" action="/certifications" method="get" role="search">
+    <label class="sr-only" for="nf-q">Search certifications</label>
+    <input id="nf-q" name="q" type="search" placeholder="Search a cert, provider or job title">
+    <button class="btn" type="submit">Search</button>
+  </form>
+</section>
+{% endblock %}

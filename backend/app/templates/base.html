@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% set page_title %}{% block title %}{{ S.site_name }}{% endblock %}{% endset %}
+  {% set page_desc %}{% block description %}A free, curated map of cybersecurity certifications: target job titles, levels, prerequisites, recent exam changes and study notes, across offensive, defensive, GRC and leadership tracks.{% endblock %}{% endset %}
+  <title>{{ page_title|trim }}</title>
+  <meta name="description" content="{{ page_desc|trim }}">
+  <meta name="robots" content="{% block robots %}index, follow{% endblock %}">
+  <link rel="canonical" href="{{ S.site_url }}{{ path }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ S.site_name }}">
+  <meta property="og:title" content="{{ page_title|trim }}">
+  <meta property="og:description" content="{{ page_desc|trim }}">
+  <meta property="og:url" content="{{ S.site_url }}{{ path }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ page_title|trim }}">
+  <meta name="twitter:description" content="{{ page_desc|trim }}">
+  <meta name="theme-color" content="#07060f">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Rajdhani:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+  {% block jsonld %}{% endblock %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="support-bar">
+    <p>Want a sequenced plan instead of a list? <a href="{{ DEST.membership.url }}" rel="noopener" target="_blank">Join the structured learning tracks</a></p>
+  </div>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/" aria-label="{{ S.site_name }} home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26 L12 14 L18 20 L28 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="28" cy="6" r="3" fill="currentColor"/><circle cx="4" cy="26" r="2" fill="currentColor"/></svg>
+        <span>{{ S.site_name }}</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="/certifications" {% if path.startswith('/certifications') %}aria-current="page"{% endif %}>Catalog</a></li>
+          <li><a href="/paths" {% if path == '/paths' %}aria-current="page"{% endif %}>Career paths</a></li>
+          <li><a href="/resources" {% if path == '/resources' %}aria-current="page"{% endif %}>Resources</a></li>
+          <li><a href="/about" {% if path == '/about' %}aria-current="page"{% endif %}>About</a></li>
+          <li><a class="nav-cta" href="{{ DEST.coaching.url }}" rel="noopener" target="_blank">Get coaching</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-brand">{{ S.site_name }}</p>
+        <p class="dim">Built and curated by {{ S.author_name }}. Catalog last reviewed {{ REVIEWED }}. Exam details change; always confirm on the vendor's page before you book.</p>
+      </div>
+      <div>
+        <p class="footer-head">Catalog</p>
+        <ul>
+          {% for d in DOMAINS %}<li><a href="/certifications?domain={{ d }}">{{ DOMAIN_META[d].label }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">Go further</p>
+        <ul>
+          <li><a href="{{ DEST.resources.url }}" rel="noopener" target="_blank">Prep resources &amp; cheat sheets</a></li>
+          <li><a href="{{ DEST.coaching.url }}" rel="noopener" target="_blank">Coaching &amp; cert roadmaps</a></li>
+          <li><a href="{{ DEST.membership.url }}" rel="noopener" target="_blank">Structured learning tracks</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">Find me</p>
+        <ul>
+          {% for l in AUTHOR_LINKS %}<li><a href="{{ l.url }}" rel="noopener me" target="_blank">{{ l.label }}</a></li>{% endfor %}
+          <li><a href="/api/certifications">JSON API</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="wrap legal dim">© {{ YEAR }} {{ S.author_name }}. Certification names are trademarks of their respective owners; this site is independent and not affiliated with any vendor.</p>
+  </footer>
+</body>
+</html>

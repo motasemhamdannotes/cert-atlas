@@ -1,0 +1,13 @@
+# Base stack: one stateless web container. No database, no volumes.
+# Pick exactly ONE overlay to expose it:
+#   docker compose -f docker-compose.yml -f docker-compose.local-proxy.yml up -d --build   (Apache/nginx already owns 80/443)
+#   docker compose -f docker-compose.yml -f docker-compose.caddy.yml up -d --build         (dedicated VPS, Caddy does TLS)
+name: cert-atlas
+
+services:
+  web:
+    build: ./backend
+    env_file: .env
+    restart: unless-stopped
+    expose:
+      - "8000"

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import chip, dest_card, author_cards %}
+{% block title %}{{ S.site_name }}: Cybersecurity Certification Roadmap, Levels &amp; Study Notes{% endblock %}
+{% block jsonld %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","name":{{ S.site_name|tojson }},"url":{{ (S.site_url ~ '/')|tojson }},
+  "potentialAction":{"@type":"SearchAction","target":{{ (S.site_url ~ '/certifications?q={query}')|tojson }},"query-input":"required name=query"}},
+ {"@type":"Person","name":{{ S.author_name|tojson }},"url":{{ S.website_url|tojson }},
+  "sameAs":{{ AUTHOR_LINKS|map(attribute='url')|list|tojson }}}
+]}
+</script>
+{% endblock %}
+{% block content %}
+<section class="hero wrap">
+  <h1>Every cybersecurity certification worth considering, mapped by career track and difficulty.</h1>
+  <p class="lede">{{ STATS.total }} certifications from {{ STATS.providers }} providers, each with the job title it targets, what you need before you start, what changed recently, and study notes where they exist. Read the map bottom-up: start low in your track and climb.</p>
+  <form class="hero-search" action="/certifications" method="get" role="search">
+    <label class="sr-only" for="hero-q">Search certifications</label>
+    <input id="hero-q" name="q" type="search" placeholder="Search a cert, provider or job title, e.g. SOC analyst" autocomplete="off">
+    <button class="btn" type="submit">Search</button>
+  </form>
+</section>
+
+<section class="atlas-section" aria-labelledby="atlas-h">
+  <div class="wrap">
+    <div class="atlas-head">
+      <h2 id="atlas-h">The cert map</h2>
+      <p class="dim legend"><span class="chip-notes" aria-hidden="true"></span> marks certs with study notes available. Select any cert for its full profile.</p>
+    </div>
+    <div class="atlas" role="table" aria-label="Certifications by level and domain">
+      <div class="atlas-row atlas-colheads" role="row">
+        <div class="atlas-corner" role="columnheader"><span class="sr-only">Level</span></div>
+        {% for d in DOMAINS %}
+        <div class="atlas-colhead d-{{ d }}" role="columnheader">
+          <a href="/certifications?domain={{ d }}">{{ DOMAIN_META[d].label }}</a>
+          <span class="count">{{ STATS['domain_' ~ d] }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% for lvl in LEVELS|reverse %}
+      <div class="atlas-row lv-row-{{ lvl|lower }}" role="row">
+        <div class="atlas-level" role="rowheader">
+          <span class="atlas-level-name">{{ lvl }}</span>
+          <span class="atlas-level-tick" aria-hidden="true">{{ loop.revindex }}</span>
+        </div>
+        {% for d in DOMAINS %}
+        <div class="atlas-cell d-{{ d }}" role="cell" data-domain="{{ DOMAIN_META[d].short }}">
+          {% for c in matrix[lvl][d] %}{{ chip(c) }}{% else %}<span class="atlas-empty" aria-label="none">·</span>{% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="wrap starts" aria-labelledby="starts-h">
+  <h2 id="starts-h">Where are you starting from?</h2>
+  <div class="start-grid">
+    <article class="start">
+      <h3>New to security</h3>
+      <p>Pick one foundation, then one hands-on cert in the track that interests you. Don't stack theory certs.</p>
+      <p class="start-path"><a href="/certifications/comptia-security-plus">Security+</a> or <a href="/certifications/isc2-cc">ISC2 CC</a>, then <a href="/certifications/btl1">BTL1</a> or <a href="/certifications/thm-sal1">SAL1</a> for blue team, <a href="/certifications/ejpt">eJPT</a> or <a href="/certifications/thm-pt1">PT1</a> for red team.</p>
+      <a class="text-link" href="/certifications?level=Entry">All entry-level certs</a>
+    </article>
+    <article class="start">
+      <h3>Switching careers</h3>
+      <p>Your existing experience changes which first cert makes sense. Auditors, IT admins and developers each have a shortcut that a generic list won't show.</p>
+      <p class="start-path">Ex-IT ops toward <a href="/certifications?domain=defensive">defensive</a>, audit and finance toward <a href="/certifications?domain=grc">GRC</a>, developers toward <a href="/certifications/oswa">web security</a>.</p>
+      <a class="text-link" href="{{ DEST.coaching.url }}" rel="noopener" target="_blank">Get a roadmap built for your background</a>
+    </article>
+    <article class="start">
+      <h3>Already working in security</h3>
+      <p>Your next cert should either deepen your current role or open the next one. Check the experience gates before you buy anything.</p>
+      <p class="start-path"><a href="/certifications/osep">OSEP</a>, <a href="/certifications/crte">CRTE</a> and <a href="/certifications/osai">OSAI</a> for operators, <a href="/certifications/btl2">BTL2</a> and <a href="/certifications/ccdl2">CCDL2</a> for analysts, <a href="/certifications/isc2-cissp">CISSP</a> and <a href="/certifications/isaca-cism">CISM</a> toward management.</p>
+      <a class="text-link" href="{{ DEST.membership.url }}" rel="noopener" target="_blank">Follow a structured learning track</a>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="dest-h">
+  <h2 id="dest-h">Go beyond the catalog</h2>
+  <div class="dest-grid">
+    {{ dest_card('resources') }}
+    {{ dest_card('coaching') }}
+    {{ dest_card('membership') }}
+  </div>
+</section>
+
+<section class="wrap seo-prose" aria-labelledby="why-h">
+  <h2 id="why-h">A cybersecurity certification roadmap that tells you what each cert is for</h2>
+  <p>Most certification lists rank by popularity. That's the wrong question. The useful questions are which job a cert actually gets you closer to, what it assumes you already know, and whether the exam changed since the blog post you're reading was written. This catalog answers those three for every entry, across offensive security, defensive security, GRC and leadership, and links straight to the study notes when they exist.</p>
+  <p>Recent changes are tracked because they matter: CySA+ moved to CS0-004 in June 2026, CISSP's experience-waiver list was cut in April, and Security+ SY0-801 is on the way. Studying for last year's exam is the most expensive mistake on this page.</p>
+</section>
+
+<section class="wrap author" aria-labelledby="author-h">
+  <h2 id="author-h">Who's behind this</h2>
+  <p class="author-intro">I'm {{ S.author_name }}. I make cybersecurity walkthroughs and exam-prep content on YouTube and write the study notes linked across this catalog. This is the map I wish I'd had before paying for my first exam.</p>
+  {{ author_cards() }}
+</section>
+{% endblock %}

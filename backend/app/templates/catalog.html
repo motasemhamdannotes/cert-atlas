@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% from "partials/cert_table.html" import cert_table %}
+{% from "partials/macros.html" import dest_card %}
+{% block title %}{% if f.domain %}{{ DOMAIN_META[f.domain].label }} Certifications{% else %}Cybersecurity Certification Catalog{% endif %} | {{ S.site_name }}{% endblock %}
+{% block description %}{% if f.domain %}{{ DOMAIN_META[f.domain].label }} certifications: {{ DOMAIN_META[f.domain].blurb }} Target job titles, levels, prerequisites, recent updates and study notes.{% else %}Browse {{ STATS.total }} cybersecurity certifications by track and level, with target job titles, prerequisites, recent exam changes and study notes.{% endif %}{% endblock %}
+{% block robots %}{% if f.q or f.level or f.notes %}noindex, follow{% else %}index, follow{% endif %}{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h1>{% if f.domain %}{{ DOMAIN_META[f.domain].label }} certifications{% else %}Certification catalog{% endif %}</h1>
+  <p class="lede">{% if f.domain %}{{ DOMAIN_META[f.domain].blurb }}{% else %}Four tracks, one table each. Filter by track, level or study-notes availability, or search by name, provider or job title.{% endif %}</p>
+</section>
+
+<section class="wrap">
+  <form class="filters" action="/certifications" method="get" aria-label="Filter certifications">
+    <div class="field field-q">
+      <label for="q">Search</label>
+      <input id="q" name="q" type="search" value="{{ f.q }}" placeholder="OSCP, ISACA, SOC analyst…">
+    </div>
+    <div class="field">
+      <label for="domain">Track</label>
+      <select id="domain" name="domain">
+        <option value="">All tracks</option>
+        {% for d in DOMAINS %}<option value="{{ d }}" {% if f.domain == d %}selected{% endif %}>{{ DOMAIN_META[d].label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="level">Level</label>
+      <select id="level" name="level">
+        <option value="">All levels</option>
+        {% for l in LEVELS %}<option value="{{ l }}" {% if f.level == l %}selected{% endif %}>{{ l }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="notes">Study notes</label>
+      <select id="notes" name="notes">
+        <option value="">Any</option>
+        <option value="available" {% if f.notes == 'available' %}selected{% endif %}>Available now</option>
+        <option value="coming_soon" {% if f.notes == 'coming_soon' %}selected{% endif %}>Coming soon</option>
+      </select>
+    </div>
+    <div class="field field-actions">
+      <button class="btn" type="submit">Apply filters</button>
+      {% if filtered %}<a class="text-link" href="/certifications">Clear</a>{% endif %}
+    </div>
+  </form>
+
+  <p class="result-count" role="status">{{ certs|length }} {{ 'certification' if certs|length == 1 else 'certifications' }}{% if filtered %} match these filters{% endif %}</p>
+
+  {% if not certs %}
+  <div class="empty-state">
+    <h2>No certification matches those filters.</h2>
+    <p>Widen the level or track, or search a provider name instead of an exam code. If a cert you expected is missing, the catalog is curated: tell me on <a href="{{ S.youtube_url }}" rel="noopener" target="_blank">YouTube</a> and I'll review it.</p>
+    <a class="btn" href="/certifications">Show all certifications</a>
+  </div>
+  {% else %}
+    {% for d in DOMAINS %}
+      {% set group = certs|selectattr('domain', 'equalto', d)|list %}
+      {% if group %}
+      <section class="domain-group d-{{ d }}" aria-labelledby="g-{{ d }}">
+        <h2 id="g-{{ d }}" class="group-title"><span class="group-swatch" aria-hidden="true"></span>{{ DOMAIN_META[d].label }} <span class="count">{{ group|length }}</span></h2>
+        {{ cert_table(group, DOMAIN_META[d].label ~ ' certifications') }}
+      </section>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+</section>
+
+<section class="wrap" aria-labelledby="next-h">
+  <h2 id="next-h" class="section-title-sm">Not sure which one is yours?</h2>
+  <div class="dest-grid">
+    {{ dest_card('coaching', compact=true) }}
+    {{ dest_card('membership', compact=true) }}
+    {{ dest_card('resources', compact=true) }}
+  </div>
+</section>
+{% endblock %}
