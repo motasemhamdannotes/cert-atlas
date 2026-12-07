@@ -610,6 +610,46 @@
       "origin": "research",
       "order": 129
     },
+	{
+  "slug": "htb-cwee",
+  "name": "CWEE",
+  "full_name": "HTB Certified Web Exploitation Expert",
+  "provider": "Hack The Box",
+  "domain": "offensive",
+  "job_title": "Web Application Security Expert",
+  "level": "Expert",
+  "prerequisites": "Strong web application testing experience; CBBH or CWEE-path completion recommended.",
+  "study_notes": {
+    "status": "available",
+    "label": "CWEE Notes",
+    "url": "https://themastermindnotes.com/products/the-unofficial-hackthebox-web-exploitation-expert-cwee-study-notes?variant=54577419944219"
+  },
+  "recent_update": "Expert-level web exploitation practical exam covering advanced injection, deserialization, and chained web attacks.",
+  "update_source": null,
+  "official_url": "https://academy.hackthebox.com",
+  "origin": "sheet",
+  "order": 50
+},
+	{
+  "slug": "tcm-pjpt",
+  "name": "PJPT",
+  "full_name": "Practical Junior Penetration Tester",
+  "provider": "TCM Security",
+  "domain": "offensive",
+  "job_title": "Junior Penetration Tester",
+  "level": "Entry",
+  "prerequisites": "None. Basic networking and Linux knowledge helps.",
+  "study_notes": {
+    "status": "coming_soon",
+    "label": "PJPT Notes",
+    "url": null
+  },
+  "recent_update": "Entry-level practical pentest exam designed as a stepping stone to TCM's PNPT.",
+  "update_source": null,
+  "official_url": "https://certifications.tcm-sec.com",
+  "origin": "research",
+  "order": 51
+},
     {
       "slug": "btl1",
       "name": "BTL1",
