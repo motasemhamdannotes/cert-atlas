@@ -505,26 +505,6 @@
 			"order": 51
 		},
 		{
-  "slug": "thm-pt2",
-  "name": "PT2",
-  "full_name": "TryHackMe Advanced Penetration Tester (PT2)",
-  "provider": "TryHackMe",
-  "domain": "offensive",
-  "job_title": "Penetration Tester",
-  "level": "Advanced",
-  "prerequisites": "PT1 or equivalent hands-on pentest experience across web, AD and cloud.",
-  "study_notes": {
-    "status": "coming_soon",
-    "label": "PT2 Notes",
-    "url": null
-  },
-  "recent_update": "Launched 2026: one graded engagement spanning Active Directory, cloud, container breakout and an AI/LLM target.",
-  "update_source": null,
-  "official_url": "https://tryhackme.com",
-  "origin": "research",
-  "order": 52
-}
-		{
 			"slug": "crto",
 			"name": "CRTO",
 			"sheet_name": null,
